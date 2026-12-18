@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>EMI Calculator</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3867268340363618" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#38485a",
+            "primary-fixed-dim": "#b7c8de",
+            "primary-fixed": "#d2e4fb",
+            "on-primary-fixed": "#0b1d2d",
+            "tertiary": "#001727",
+            "outline-variant": "#c4c6cd",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-surface-variant": "#44474c",
+            "surface-container-highest": "#e1e3e4",
+            "on-secondary-container": "#00743a",
+            "on-surface": "#191c1d",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#6bfe9c",
+            "surface-container": "#edeeef",
+            "primary-container": "#1a2b3c",
+            "inverse-primary": "#b7c8de",
+            "secondary-container": "#6bfe9c",
+            "surface": "#f8f9fa",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-dim": "#d9dadb",
+            "on-tertiary-fixed-variant": "#004b73",
+            "error-container": "#ffdad6",
+            "surface-tint": "#4f6073",
+            "secondary": "#006d37",
+            "secondary-fixed-dim": "#4ae183",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary-container": "#3398da",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#001d31",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#92ccff",
+            "surface-variant": "#e1e3e4",
+            "background": "#f8f9fa",
+            "tertiary-fixed": "#cce5ff",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8192a7",
+            "on-secondary-fixed-variant": "#005228",
+            "on-secondary-fixed": "#00210c",
+            "tertiary-container": "#002c47",
+            "on-background": "#191c1d",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "outline": "#74777d",
+            "primary": "#041627"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "grid-gutter": "1.5rem",
+            "container-max": "1200px",
+            "margin-desktop": "2.5rem",
+            "margin-mobile": "1rem",
+            "card-padding": "2rem",
+            "stack-gap": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-bold": ["Inter"],
+            "display-currency-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-currency": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+            "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-currency-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-currency": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 1;
+    }
+    [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-16 pb-24 md:pb-0 font-body-md antialiased">
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 bg-surface shadow-sm">
+    <div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+      <div class="flex items-center gap-3">
+        <img alt="FinCalc Logo" class="h-8 w-8 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida/ALJJyrD976AHcy2fc7qW8orbrEtvnCpCkESKx0Zvcs4Hk_p-vMSJE9HFlNDkP9Q59uUsMh72oQ8M6pEvggxHXeTyTsxtymwNXKWmmDlplDIele24K63tmy0gvJSlJwKzwrmEUggz5Fq1HHCUerw9JvwCqWbAbz4mmxikd7i1Rptx8AtdWN59FankpWHuF7q7nvXCEy8tug4BwefxjycM0XAoYVlwjY6ylA0DlFHqJ3x5WHLpC9n7gg" data-stitch-original-src="605f6737c060cbd0===../../assets/1f117599e955b0b9db6ced6118d5072dc476540883f2d6c255a25e066d92e9b1.jpg">
+        <span class="font-headline-md text-headline-md font-bold text-primary">FinCalc</span>
+      </div>
+      <nav class="hidden md:flex gap-2 items-center">
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+          <span class="material-symbols-outlined text-[18px]">calculate</span> Simple
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+          <span class="material-symbols-outlined text-[18px]">trending_up</span> Compound
+        </a>
+        <a class="text-primary font-bold flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/emi-calculator/EMICalculator.html">
+          <span class="material-symbols-outlined text-[18px]">payments</span> EMI
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+          <span class="material-symbols-outlined text-[18px]">savings</span> FD
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+          <span class="material-symbols-outlined text-[18px]">account_balance</span> Bank
+        </a>
+      </nav>
+      <div class="md:hidden">
+        <span class="material-symbols-outlined text-primary p-2">account_circle</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6">
+    <div class="mb-6">
+      <h1 class="font-headline-lg text-headline-lg text-primary mb-1 text-balance">Loan EMI Calculator</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant text-pretty">Plan monthly loan repayments and total interest cost.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+      <!-- Left Column: Inputs -->
+      <div class="md:col-span-4 flex flex-col gap-6">
+        <!-- Loan Amount Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="loanAmount">Loan Amount</label>
+            <span class="font-label-sm text-label-sm text-secondary tabular-nums" id="loanDisplay">₹10,00,000</span>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <span class="absolute left-4 font-headline-md text-headline-md text-on-surface-variant">₹</span>
+            <input class="w-full pl-10 pr-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none" id="loanAmount" min="10000" step="10000" type="number" value="1000000">
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="loanSlider" max="10000000" min="50000" step="50000" type="range" value="1000000">
+        </div>
+
+        <!-- Interest Rate Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="emiRateInput">Interest Rate (p.a.)</label>
+            <span class="font-label-bold text-label-bold text-secondary tabular-nums" id="emiRateDisplay">8.75%</span>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <input class="w-full pr-8 pl-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none text-right" id="emiRateInput" max="30" min="1" step="0.05" type="number" value="8.75">
+            <span class="absolute right-4 font-body-lg text-body-lg text-on-surface-variant">%</span>
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="emiRateSlider" max="24" min="4" step="0.05" type="range" value="8.75">
+        </div>
+
+        <!-- Tenure Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-3">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="tenureInput">Loan Tenure</label>
+            <div class="inline-flex rounded-lg bg-surface-container p-1 gap-1">
+              <button class="px-3 py-1 rounded-md text-label-sm font-label-sm bg-surface-container-lowest text-primary font-bold shadow-sm transition-colors" id="unitYearsBtn" type="button">Years</button>
+              <button class="px-3 py-1 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" id="unitMonthsBtn" type="button">Months</button>
+            </div>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <input class="w-full pr-16 pl-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none" id="tenureInput" min="1" type="number" value="10">
+            <span class="absolute right-4 font-body-md text-body-md text-on-surface-variant" id="tenureUnitLabel">Years</span>
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="tenureSlider" max="30" min="1" step="1" type="range" value="10">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4">
+          <button class="flex-1 bg-primary text-on-primary font-label-bold text-label-bold py-3 rounded-lg hover:bg-primary-container transition-colors shadow-sm" id="calculateBtn" type="button">Calculate EMI</button>
+          <button aria-label="Reset calculator" class="px-5 border border-primary text-primary font-label-bold text-label-bold py-3 rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center" id="resetBtn" type="button">
+            <span class="material-symbols-outlined">refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Results -->
+      <div class="md:col-span-8 flex flex-col gap-6">
+        <!-- Main EMI Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border-t-4 border-t-secondary border-x border-b border-surface-variant p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+          <div class="absolute -bottom-10 -right-10 opacity-5 pointer-events-none">
+            <span class="material-symbols-outlined text-[200px]">payments</span>
+          </div>
+          <div class="w-full md:w-1/2 flex flex-col gap-2">
+            <span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Monthly EMI</span>
+            <div class="flex items-baseline gap-1">
+              <span class="font-display-currency-mobile md:font-display-currency text-display-currency-mobile md:text-display-currency text-primary tabular-nums" id="emiOutput">₹12,533</span>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-secondary-container/30 text-secondary px-2 py-1 rounded w-fit mt-1">
+              <span class="material-symbols-outlined text-[16px]">percent</span>
+              <span class="font-label-sm text-label-sm tabular-nums" id="interestShareBadge">33.5% total interest</span>
+            </div>
+          </div>
+
+          <div class="w-full md:w-1/2 grid grid-cols-2 gap-4 border-t md:border-t-0 md:border-l border-outline-variant pt-4 md:pt-0 md:pl-6">
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Principal</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="principalSummary">₹10,00,000</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Total Interest</span>
+              <span class="font-label-bold text-label-bold text-secondary tabular-nums" id="totalInterestSummary">₹5,03,922</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Total Payable</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="totalPayableSummary">₹15,03,922</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Tenure</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="tenureSummary">120 Months</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula & Visual Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border border-surface-variant p-card-padding flex flex-col">
+            <div class="flex items-center gap-2 mb-4 text-primary">
+              <span class="material-symbols-outlined">functions</span>
+              <h3 class="font-label-bold text-label-bold">How it&#39;s calculated</h3>
+            </div>
+            <div class="bg-surface rounded-lg p-4 font-mono text-sm text-on-surface-variant mb-4 border border-surface-variant text-center">
+              EMI = [P × r × (1+r)ⁿ] / [(1+r)ⁿ - 1]
+            </div>
+            <div class="flex-grow flex flex-col gap-2 font-body-md text-body-md text-on-surface">
+              <div class="flex justify-between border-b border-surface-variant pb-2">
+                <span class="text-on-surface-variant">P (Loan Principal)</span>
+                <span class="tabular-nums" id="formulaP">₹10,00,000</span>
+              </div>
+              <div class="flex justify-between border-b border-surface-variant pb-2">
+                <span class="text-on-surface-variant">r (Monthly Rate)</span>
+                <span class="tabular-nums" id="formulaR">0.729%</span>
+              </div>
+              <div class="flex justify-between border-b border-surface-variant pb-2">
+                <span class="text-on-surface-variant">n (Installments)</span>
+                <span class="tabular-nums" id="formulaN">120</span>
+              </div>
+              <div class="flex justify-between font-label-bold text-label-bold pt-2 text-primary">
+                <span>Monthly EMI</span>
+                <span class="tabular-nums" id="formulaResult">₹12,533</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border border-surface-variant p-card-padding flex flex-col justify-between gap-4">
+            <div class="flex items-center gap-2 text-primary">
+              <span class="material-symbols-outlined">pie_chart</span>
+              <h3 class="font-label-bold text-label-bold">Principal vs Interest Split</h3>
+            </div>
+            <div class="flex flex-col gap-3 my-auto">
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden flex">
+                <div class="bg-primary h-full transition-all duration-300" id="principalBar" style="width: 66.5%"></div>
+                <div class="bg-secondary h-full transition-all duration-300" id="interestBar" style="width: 33.5%"></div>
+              </div>
+              <div class="flex justify-between items-center text-label-sm font-label-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+                  <span class="text-on-surface-variant">Principal (<span class="tabular-nums" id="principalPct">66.5%</span>)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-secondary inline-block"></span>
+                  <span class="text-on-surface-variant">Interest (<span class="tabular-nums" id="interestPct">33.5%</span>)</span>
+                </div>
+              </div>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant text-pretty">Reducing tenure or making part-prepayments lowers total interest outgo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant shadow-[0px_-4px_20px_rgba(26,43,60,0.05)]">
+    <div class="flex justify-around items-center h-20 px-2">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">calculate</span>
+        <span class="font-label-sm text-label-sm">Simple</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">trending_up</span>
+        <span class="font-label-sm text-label-sm">Compound</span>
+      </a>
+      <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5 font-bold" href="../../screens/emi-calculator/EMICalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">payments</span>
+        <span class="font-label-sm text-label-sm font-bold">EMI</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">savings</span>
+        <span class="font-label-sm text-label-sm">FD</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">account_balance</span>
+        <span class="font-label-sm text-label-sm">Bank</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const loanAmountEl = document.getElementById('loanAmount');
+    const loanSliderEl = document.getElementById('loanSlider');
+    const loanDisplayEl = document.getElementById('loanDisplay');
+    const rateInputEl = document.getElementById('emiRateInput');
+    const rateSliderEl = document.getElementById('emiRateSlider');
+    const rateDisplayEl = document.getElementById('emiRateDisplay');
+    const tenureInputEl = document.getElementById('tenureInput');
+    const tenureSliderEl = document.getElementById('tenureSlider');
+    const tenureUnitLabelEl = document.getElementById('tenureUnitLabel');
+    const unitYearsBtn = document.getElementById('unitYearsBtn');
+    const unitMonthsBtn = document.getElementById('unitMonthsBtn');
+
+    let tenureUnit = 'years';
+
+    function formatINR(val) {
+      return '₹' + Math.round(val).toLocaleString('en-IN');
+    }
+
+    function calculateEMI() {
+      const P = Math.max(0, parseFloat(loanAmountEl.value) || 0);
+      const annualRate = Math.max(0, parseFloat(rateInputEl.value) || 0);
+      const rawTenure = Math.max(1, parseInt(tenureInputEl.value, 10) || 1);
+      const n = tenureUnit === 'years' ? rawTenure * 12 : rawTenure;
+      const r = annualRate / 12 / 100;
+
+      let emi = 0;
+      if (r === 0) {
+        emi = P / n;
+      } else {
+        const factor = Math.pow(1 + r, n);
+        emi = (P * r * factor) / (factor - 1);
+      }
+
+      const totalPayable = emi * n;
+      const totalInterest = Math.max(0, totalPayable - P);
+      const interestPct = totalPayable > 0 ? (totalInterest / totalPayable) * 100 : 0;
+      const principalPct = 100 - interestPct;
+
+      loanDisplayEl.textContent = formatINR(P);
+      rateDisplayEl.textContent = annualRate.toFixed(2).replace(/\.00$/, '') + '%';
+      document.getElementById('emiOutput').textContent = formatINR(emi);
+      document.getElementById('interestShareBadge').textContent = interestPct.toFixed(1) + '% total interest';
+      document.getElementById('principalSummary').textContent = formatINR(P);
+      document.getElementById('totalInterestSummary').textContent = formatINR(totalInterest);
+      document.getElementById('totalPayableSummary').textContent = formatINR(totalPayable);
+      document.getElementById('tenureSummary').textContent = n + ' Months';
+
+      document.getElementById('formulaP').textContent = formatINR(P);
+      document.getElementById('formulaR').textContent = (r * 100).toFixed(3) + '%';
+      document.getElementById('formulaN').textContent = n;
+      document.getElementById('formulaResult').textContent = formatINR(emi);
+
+      document.getElementById('principalBar').style.width = principalPct.toFixed(1) + '%';
+      document.getElementById('interestBar').style.width = interestPct.toFixed(1) + '%';
+      document.getElementById('principalPct').textContent = principalPct.toFixed(1) + '%';
+      document.getElementById('interestPct').textContent = interestPct.toFixed(1) + '%';
+    }
+
+    loanSliderEl.addEventListener('input', () => {
+      loanAmountEl.value = loanSliderEl.value;
+      calculateEMI();
+    });
+    loanAmountEl.addEventListener('input', () => {
+      loanSliderEl.value = loanAmountEl.value;
+      calculateEMI();
+    });
+
+    rateSliderEl.addEventListener('input', () => {
+      rateInputEl.value = rateSliderEl.value;
+      calculateEMI();
+    });
+    rateInputEl.addEventListener('input', () => {
+      rateSliderEl.value = rateInputEl.value;
+      calculateEMI();
+    });
+
+    tenureSliderEl.addEventListener('input', () => {
+      tenureInputEl.value = tenureSliderEl.value;
+      calculateEMI();
+    });
+    tenureInputEl.addEventListener('input', () => {
+      tenureSliderEl.value = tenureInputEl.value;
+      calculateEMI();
+    });
+
+    unitYearsBtn.addEventListener('click', () => {
+      if (tenureUnit === 'years') return;
+      tenureUnit = 'years';
+      const yrs = Math.max(1, Math.round((parseInt(tenureInputEl.value, 10) || 12) / 12));
+      tenureInputEl.value = yrs;
+      tenureSliderEl.max = 30;
+      tenureSliderEl.value = Math.min(30, yrs);
+      tenureUnitLabelEl.textContent = 'Years';
+      unitYearsBtn.className = 'px-3 py-1 rounded-md text-label-sm font-label-sm bg-surface-container-lowest text-primary font-bold shadow-sm transition-colors';
+      unitMonthsBtn.className = 'px-3 py-1 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors';
+      calculateEMI();
+    });
+
+    unitMonthsBtn.addEventListener('click', () => {
+      if (tenureUnit === 'months') return;
+      tenureUnit = 'months';
+      const mos = Math.max(1, (parseInt(tenureInputEl.value, 10) || 1) * 12);
+      tenureInputEl.value = mos;
+      tenureSliderEl.max = 360;
+      tenureSliderEl.value = Math.min(360, mos);
+      tenureUnitLabelEl.textContent = 'Months';
+      unitMonthsBtn.className = 'px-3 py-1 rounded-md text-label-sm font-label-sm bg-surface-container-lowest text-primary font-bold shadow-sm transition-colors';
+      unitYearsBtn.className = 'px-3 py-1 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors';
+      calculateEMI();
+    });
+
+    document.getElementById('calculateBtn').addEventListener('click', calculateEMI);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      tenureUnit = 'years';
+      loanAmountEl.value = 1000000;
+      loanSliderEl.value = 1000000;
+      rateInputEl.value = 8.75;
+      rateSliderEl.value = 8.75;
+      tenureInputEl.value = 10;
+      tenureSliderEl.max = 30;
+      tenureSliderEl.value = 10;
+      tenureUnitLabelEl.textContent = 'Years';
+      unitYearsBtn.className = 'px-3 py-1 rounded-md text-label-sm font-label-sm bg-surface-container-lowest text-primary font-bold shadow-sm transition-colors';
+      unitMonthsBtn.className = 'px-3 py-1 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors';
+      calculateEMI();
+    });
+
+    calculateEMI();
+  </script>
+
+
+</body></html>

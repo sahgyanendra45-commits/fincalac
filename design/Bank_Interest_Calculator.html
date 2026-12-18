@@ -1,0 +1,458 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Bank Interest Calculator</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3867268340363618" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#38485a",
+            "primary-fixed-dim": "#b7c8de",
+            "primary-fixed": "#d2e4fb",
+            "on-primary-fixed": "#0b1d2d",
+            "tertiary": "#001727",
+            "outline-variant": "#c4c6cd",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-surface-variant": "#44474c",
+            "surface-container-highest": "#e1e3e4",
+            "on-secondary-container": "#00743a",
+            "on-surface": "#191c1d",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#6bfe9c",
+            "surface-container": "#edeeef",
+            "primary-container": "#1a2b3c",
+            "inverse-primary": "#b7c8de",
+            "secondary-container": "#6bfe9c",
+            "surface": "#f8f9fa",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-dim": "#d9dadb",
+            "on-tertiary-fixed-variant": "#004b73",
+            "error-container": "#ffdad6",
+            "surface-tint": "#4f6073",
+            "secondary": "#006d37",
+            "secondary-fixed-dim": "#4ae183",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary-container": "#3398da",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#001d31",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#92ccff",
+            "surface-variant": "#e1e3e4",
+            "background": "#f8f9fa",
+            "tertiary-fixed": "#cce5ff",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8192a7",
+            "on-secondary-fixed-variant": "#005228",
+            "on-secondary-fixed": "#00210c",
+            "tertiary-container": "#002c47",
+            "on-background": "#191c1d",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "outline": "#74777d",
+            "primary": "#041627"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "grid-gutter": "1.5rem",
+            "container-max": "1200px",
+            "margin-desktop": "2.5rem",
+            "margin-mobile": "1rem",
+            "card-padding": "2rem",
+            "stack-gap": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-bold": ["Inter"],
+            "display-currency-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-currency": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+            "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-currency-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-currency": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 1;
+    }
+    [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-16 pb-24 md:pb-0 font-body-md antialiased">
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 bg-surface shadow-sm">
+    <div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+      <div class="flex items-center gap-3">
+        <img alt="FinCalc Logo" class="h-8 w-8 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida/ALJJyrD976AHcy2fc7qW8orbrEtvnCpCkESKx0Zvcs4Hk_p-vMSJE9HFlNDkP9Q59uUsMh72oQ8M6pEvggxHXeTyTsxtymwNXKWmmDlplDIele24K63tmy0gvJSlJwKzwrmEUggz5Fq1HHCUerw9JvwCqWbAbz4mmxikd7i1Rptx8AtdWN59FankpWHuF7q7nvXCEy8tug4BwefxjycM0XAoYVlwjY6ylA0DlFHqJ3x5WHLpC9n7gg" data-stitch-original-src="605f6737c060cbd0===../../assets/1f117599e955b0b9db6ced6118d5072dc476540883f2d6c255a25e066d92e9b1.jpg">
+        <span class="font-headline-md text-headline-md font-bold text-primary">FinCalc</span>
+      </div>
+      <nav class="hidden md:flex gap-2 items-center">
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+          <span class="material-symbols-outlined text-[18px]">calculate</span> Simple
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+          <span class="material-symbols-outlined text-[18px]">trending_up</span> Compound
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/emi-calculator/EMICalculator.html">
+          <span class="material-symbols-outlined text-[18px]">payments</span> EMI
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+          <span class="material-symbols-outlined text-[18px]">savings</span> FD
+        </a>
+        <a class="text-primary font-bold flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+          <span class="material-symbols-outlined text-[18px]">account_balance</span> Bank
+        </a>
+      </nav>
+      <div class="md:hidden">
+        <span class="material-symbols-outlined text-primary p-2">account_circle</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6">
+    <div class="mb-6">
+      <h1 class="font-headline-lg text-headline-lg text-primary mb-1 text-balance">Bank Interest</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant text-pretty">Calculate Savings Account quarterly interest or Recurring Deposit (RD) returns.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+      <!-- Left Column: Inputs -->
+      <div class="md:col-span-4 flex flex-col gap-6">
+        <!-- Account Mode Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <label class="block font-label-bold text-label-bold text-on-surface mb-3">Account Type</label>
+          <div class="grid grid-cols-2 gap-2 bg-surface-container p-1 rounded-lg">
+            <button class="py-2.5 px-3 rounded-md font-label-bold text-label-bold bg-surface-container-lowest text-primary shadow-sm transition-colors" id="modeSavingsBtn" type="button">Savings</button>
+            <button class="py-2.5 px-2 rounded-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" id="modeRdBtn" type="button">RD Account</button>
+          </div>
+        </div>
+
+        <!-- Amount Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="bankAmount" id="bankAmountLabel">Average Balance</label>
+            <span class="font-label-sm text-label-sm text-secondary tabular-nums" id="bankAmountDisplay">₹50,000</span>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <span class="absolute left-4 font-headline-md text-headline-md text-on-surface-variant">₹</span>
+            <input class="w-full pl-10 pr-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none" id="bankAmount" min="500" step="500" type="number" value="50000">
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="bankAmountSlider" max="1000000" min="1000" step="1000" type="range" value="50000">
+        </div>
+
+        <!-- Rate Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="bankRateInput">Bank Interest Rate (p.a.)</label>
+            <span class="font-label-bold text-label-bold text-secondary tabular-nums" id="bankRateDisplay">3.50%</span>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <input class="w-full pr-8 pl-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none text-right" id="bankRateInput" max="15" min="0.5" step="0.1" type="number" value="3.50">
+            <span class="absolute right-4 font-body-lg text-body-lg text-on-surface-variant">%</span>
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="bankRateSlider" max="10" min="1" step="0.1" type="range" value="3.50">
+        </div>
+
+        <!-- Duration Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="bankMonths">Duration (Months)</label>
+            <span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums" id="bankMonthsDisplay">12 Months</span>
+          </div>
+          <input class="w-full px-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none" id="bankMonths" max="120" min="1" step="1" type="number" value="12">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4">
+          <button class="flex-1 bg-primary text-on-primary font-label-bold text-label-bold py-3 rounded-lg hover:bg-primary-container transition-colors shadow-sm" id="bankCalculateBtn" type="button">Calculate</button>
+          <button aria-label="Reset calculator" class="px-5 border border-primary text-primary font-label-bold text-label-bold py-3 rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center" id="bankResetBtn" type="button">
+            <span class="material-symbols-outlined">refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Results -->
+      <div class="md:col-span-8 flex flex-col gap-6">
+        <!-- Main Result Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border-t-4 border-t-secondary border-x border-b border-surface-variant p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+          <div class="absolute -bottom-10 -right-10 opacity-5 pointer-events-none">
+            <span class="material-symbols-outlined text-[200px]">account_balance</span>
+          </div>
+          <div class="w-full md:w-1/2 flex flex-col gap-2">
+            <span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider" id="bankHeroTitle">Closing Balance</span>
+            <div class="flex items-baseline gap-1">
+              <span class="font-display-currency-mobile md:font-display-currency text-display-currency-mobile md:text-display-currency text-primary tabular-nums" id="bankTotalOutput">₹51,773</span>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-secondary-container/30 text-secondary px-2 py-1 rounded w-fit mt-1">
+              <span class="material-symbols-outlined text-[16px]">trending_up</span>
+              <span class="font-label-sm text-label-sm tabular-nums" id="bankInterestBadge">+ ₹1,773 Interest Earned</span>
+            </div>
+          </div>
+
+          <div class="w-full md:w-1/2 grid grid-cols-2 gap-4 border-t md:border-t-0 md:border-l border-outline-variant pt-4 md:pt-0 md:pl-6">
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1" id="bankDepositedLabel">Total Deposited</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="bankDepositedSummary">₹50,000</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Interest Rate</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="bankRateSummary">3.50%</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Payout Cycle</span>
+              <span class="font-label-bold text-label-bold text-on-surface" id="bankPayoutSummary">Quarterly</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Quarterly Credit</span>
+              <span class="font-label-bold text-label-bold text-secondary tabular-nums" id="bankPeriodicCredit">₹438</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula & Notes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border border-surface-variant p-card-padding flex flex-col">
+            <div class="flex items-center gap-2 mb-4 text-primary">
+              <span class="material-symbols-outlined">functions</span>
+              <h3 class="font-label-bold text-label-bold">How banks compute this</h3>
+            </div>
+            <div class="bg-surface rounded-lg p-4 font-mono text-sm text-on-surface-variant mb-4 border border-surface-variant text-center" id="bankFormulaBox">
+              A = P × (1 + r / 4)^(4 × t)
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant text-pretty" id="bankMethodNote">
+              Savings accounts accrue interest daily on closing balance and credit it quarterly.
+            </p>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border border-surface-variant p-card-padding flex flex-col justify-between gap-4">
+            <div class="flex items-center gap-2 text-primary">
+              <span class="material-symbols-outlined">pie_chart</span>
+              <h3 class="font-label-bold text-label-bold">Balance Composition</h3>
+            </div>
+            <div class="flex flex-col gap-3 my-auto">
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden flex">
+                <div class="bg-primary h-full transition-all duration-300" id="bankPrincipalBar" style="width: 96.6%"></div>
+                <div class="bg-secondary h-full transition-all duration-300" id="bankInterestBar" style="width: 3.4%"></div>
+              </div>
+              <div class="flex justify-between items-center text-label-sm font-label-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+                  <span class="text-on-surface-variant">Principal (<span class="tabular-nums" id="bankPrincipalPct">96.6%</span>)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-secondary inline-block"></span>
+                  <span class="text-on-surface-variant">Interest (<span class="tabular-nums" id="bankInterestPct">3.4%</span>)</span>
+                </div>
+              </div>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant text-pretty">Switch to Recurring (RD) above to model monthly fixed deposits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant shadow-[0px_-4px_20px_rgba(26,43,60,0.05)]">
+    <div class="flex justify-around items-center h-20 px-2">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">calculate</span>
+        <span class="font-label-sm text-label-sm">Simple</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">trending_up</span>
+        <span class="font-label-sm text-label-sm">Compound</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/emi-calculator/EMICalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">payments</span>
+        <span class="font-label-sm text-label-sm">EMI</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">savings</span>
+        <span class="font-label-sm text-label-sm">FD</span>
+      </a>
+      <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5 font-bold" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">account_balance</span>
+        <span class="font-label-sm text-label-sm font-bold">Bank</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const modeSavingsBtn = document.getElementById('modeSavingsBtn');
+    const modeRdBtn = document.getElementById('modeRdBtn');
+    const bankAmountEl = document.getElementById('bankAmount');
+    const bankAmountSliderEl = document.getElementById('bankAmountSlider');
+    const bankRateInputEl = document.getElementById('bankRateInput');
+    const bankRateSliderEl = document.getElementById('bankRateSlider');
+    const bankMonthsEl = document.getElementById('bankMonths');
+
+    let bankMode = 'savings';
+
+    function formatINR(val) {
+      return '₹' + Math.round(val).toLocaleString('en-IN');
+    }
+
+    function calculateBank() {
+      const amount = Math.max(0, parseFloat(bankAmountEl.value) || 0);
+      const annualRate = Math.max(0, parseFloat(bankRateInputEl.value) || 0);
+      const months = Math.max(1, parseInt(bankMonthsEl.value, 10) || 1);
+      const r = annualRate / 100;
+
+      let totalDeposited = amount;
+      let totalBalance = amount;
+      let interestEarned = 0;
+
+      if (bankMode === 'savings') {
+        const years = months / 12;
+        totalBalance = amount * Math.pow(1 + r / 4, 4 * years);
+        interestEarned = Math.max(0, totalBalance - amount);
+        document.getElementById('bankHeroTitle').textContent = 'Closing Balance';
+        document.getElementById('bankPayoutSummary').textContent = 'Quarterly';
+        document.getElementById('bankPeriodicCredit').textContent = formatINR(amount * (r / 4));
+        document.getElementById('bankFormulaBox').textContent = 'A = P × (1 + r / 4)^(4 × t)';
+        document.getElementById('bankMethodNote').textContent = 'Savings accounts accrue interest daily on closing balance and credit it quarterly.';
+      } else {
+        totalDeposited = amount * months;
+        const quarterlyRate = r / 4;
+        let maturity = 0;
+        for (let m = 0; m < months; m++) {
+          const remainingQuarters = (months - m) / 3;
+          maturity += amount * Math.pow(1 + quarterlyRate, remainingQuarters);
+        }
+        totalBalance = maturity;
+        interestEarned = Math.max(0, totalBalance - totalDeposited);
+        document.getElementById('bankHeroTitle').textContent = 'RD Maturity Value';
+        document.getElementById('bankPayoutSummary').textContent = 'At Maturity';
+        document.getElementById('bankPeriodicCredit').textContent = formatINR(amount) + '/mo';
+        document.getElementById('bankFormulaBox').textContent = 'M = Σ P × (1 + r / 4)^(n_q)';
+        document.getElementById('bankMethodNote').textContent = 'Recurring Deposits compound each monthly installment quarterly until maturity.';
+      }
+
+      const principalPct = totalBalance > 0 ? (totalDeposited / totalBalance) * 100 : 100;
+      const interestPct = 100 - principalPct;
+
+      document.getElementById('bankAmountDisplay').textContent = formatINR(amount) + (bankMode === 'rd' ? '/mo' : '');
+      document.getElementById('bankRateDisplay').textContent = annualRate.toFixed(2) + '%';
+      document.getElementById('bankMonthsDisplay').textContent = months + (months === 1 ? ' Month' : ' Months');
+
+      document.getElementById('bankTotalOutput').textContent = formatINR(totalBalance);
+      document.getElementById('bankInterestBadge').textContent = '+ ' + formatINR(interestEarned) + ' Interest Earned';
+      document.getElementById('bankDepositedSummary').textContent = formatINR(totalDeposited);
+      document.getElementById('bankRateSummary').textContent = annualRate.toFixed(2) + '%';
+
+      document.getElementById('bankPrincipalBar').style.width = principalPct.toFixed(1) + '%';
+      document.getElementById('bankInterestBar').style.width = interestPct.toFixed(1) + '%';
+      document.getElementById('bankPrincipalPct').textContent = principalPct.toFixed(1) + '%';
+      document.getElementById('bankInterestPct').textContent = interestPct.toFixed(1) + '%';
+    }
+
+    modeSavingsBtn.addEventListener('click', () => {
+      if (bankMode === 'savings') return;
+      bankMode = 'savings';
+      document.getElementById('bankAmountLabel').textContent = 'Average Balance';
+      bankAmountEl.value = 50000;
+      bankAmountSliderEl.max = 1000000;
+      bankAmountSliderEl.value = 50000;
+      bankRateInputEl.value = 3.50;
+      bankRateSliderEl.value = 3.50;
+      modeSavingsBtn.className = 'py-2.5 px-3 rounded-md font-label-bold text-label-bold bg-surface-container-lowest text-primary shadow-sm transition-colors';
+      modeRdBtn.className = 'py-2.5 px-3 rounded-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors';
+      calculateBank();
+    });
+
+    modeRdBtn.addEventListener('click', () => {
+      if (bankMode === 'rd') return;
+      bankMode = 'rd';
+      document.getElementById('bankAmountLabel').textContent = 'Monthly Deposit';
+      bankAmountEl.value = 5000;
+      bankAmountSliderEl.max = 100000;
+      bankAmountSliderEl.value = 5000;
+      bankRateInputEl.value = 6.80;
+      bankRateSliderEl.value = 6.80;
+      modeRdBtn.className = 'py-2.5 px-3 rounded-md font-label-bold text-label-bold bg-surface-container-lowest text-primary shadow-sm transition-colors';
+      modeSavingsBtn.className = 'py-2.5 px-3 rounded-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors';
+      calculateBank();
+    });
+
+    bankAmountSliderEl.addEventListener('input', () => {
+      bankAmountEl.value = bankAmountSliderEl.value;
+      calculateBank();
+    });
+    bankAmountEl.addEventListener('input', () => {
+      bankAmountSliderEl.value = bankAmountEl.value;
+      calculateBank();
+    });
+
+    bankRateSliderEl.addEventListener('input', () => {
+      bankRateInputEl.value = bankRateSliderEl.value;
+      calculateBank();
+    });
+    bankRateInputEl.addEventListener('input', () => {
+      bankRateSliderEl.value = bankRateInputEl.value;
+      calculateBank();
+    });
+
+    bankMonthsEl.addEventListener('input', calculateBank);
+    document.getElementById('bankCalculateBtn').addEventListener('click', calculateBank);
+
+    document.getElementById('bankResetBtn').addEventListener('click', () => {
+      bankMode = 'savings';
+      document.getElementById('bankAmountLabel').textContent = 'Average Balance';
+      bankAmountEl.value = 50000;
+      bankAmountSliderEl.max = 1000000;
+      bankAmountSliderEl.value = 50000;
+      bankRateInputEl.value = 3.50;
+      bankRateSliderEl.value = 3.50;
+      bankMonthsEl.value = 12;
+      modeSavingsBtn.className = 'py-2.5 px-3 rounded-md font-label-bold text-label-bold bg-surface-container-lowest text-primary shadow-sm transition-colors';
+      modeRdBtn.className = 'py-2.5 px-3 rounded-md font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors';
+      calculateBank();
+    });
+
+    calculateBank();
+  </script>
+
+
+</body></html>

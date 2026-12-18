@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Fixed Deposit Calculator</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3867268340363618" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#38485a",
+            "primary-fixed-dim": "#b7c8de",
+            "primary-fixed": "#d2e4fb",
+            "on-primary-fixed": "#0b1d2d",
+            "tertiary": "#001727",
+            "outline-variant": "#c4c6cd",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-surface-variant": "#44474c",
+            "surface-container-highest": "#e1e3e4",
+            "on-secondary-container": "#00743a",
+            "on-surface": "#191c1d",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#6bfe9c",
+            "surface-container": "#edeeef",
+            "primary-container": "#1a2b3c",
+            "inverse-primary": "#b7c8de",
+            "secondary-container": "#6bfe9c",
+            "surface": "#f8f9fa",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-dim": "#d9dadb",
+            "on-tertiary-fixed-variant": "#004b73",
+            "error-container": "#ffdad6",
+            "surface-tint": "#4f6073",
+            "secondary": "#006d37",
+            "secondary-fixed-dim": "#4ae183",
+            "surface-container-high": "#e7e8e9",
+            "on-tertiary-container": "#3398da",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#001d31",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#92ccff",
+            "surface-variant": "#e1e3e4",
+            "background": "#f8f9fa",
+            "tertiary-fixed": "#cce5ff",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8192a7",
+            "on-secondary-fixed-variant": "#005228",
+            "on-secondary-fixed": "#00210c",
+            "tertiary-container": "#002c47",
+            "on-background": "#191c1d",
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "outline": "#74777d",
+            "primary": "#041627"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "grid-gutter": "1.5rem",
+            "container-max": "1200px",
+            "margin-desktop": "2.5rem",
+            "margin-mobile": "1rem",
+            "card-padding": "2rem",
+            "stack-gap": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-bold": ["Inter"],
+            "display-currency-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-currency": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+            "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "display-currency-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "display-currency": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 1;
+    }
+    [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e1e3e4; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-16 pb-24 md:pb-0 font-body-md antialiased">
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 bg-surface shadow-sm">
+    <div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+      <div class="flex items-center gap-3">
+        <img alt="FinCalc Logo" class="h-8 w-8 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida/ALJJyrD976AHcy2fc7qW8orbrEtvnCpCkESKx0Zvcs4Hk_p-vMSJE9HFlNDkP9Q59uUsMh72oQ8M6pEvggxHXeTyTsxtymwNXKWmmDlplDIele24K63tmy0gvJSlJwKzwrmEUggz5Fq1HHCUerw9JvwCqWbAbz4mmxikd7i1Rptx8AtdWN59FankpWHuF7q7nvXCEy8tug4BwefxjycM0XAoYVlwjY6ylA0DlFHqJ3x5WHLpC9n7gg" data-stitch-original-src="605f6737c060cbd0===../../assets/1f117599e955b0b9db6ced6118d5072dc476540883f2d6c255a25e066d92e9b1.jpg">
+        <span class="font-headline-md text-headline-md font-bold text-primary">FinCalc</span>
+      </div>
+      <nav class="hidden md:flex gap-2 items-center">
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+          <span class="material-symbols-outlined text-[18px]">calculate</span> Simple
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+          <span class="material-symbols-outlined text-[18px]">trending_up</span> Compound
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/emi-calculator/EMICalculator.html">
+          <span class="material-symbols-outlined text-[18px]">payments</span> EMI
+        </a>
+        <a class="text-primary font-bold flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+          <span class="material-symbols-outlined text-[18px]">savings</span> FD
+        </a>
+        <a class="text-on-surface-variant flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors font-label-bold text-label-bold" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+          <span class="material-symbols-outlined text-[18px]">account_balance</span> Bank
+        </a>
+      </nav>
+      <div class="md:hidden">
+        <span class="material-symbols-outlined text-primary p-2">account_circle</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6">
+    <div class="mb-6">
+      <h1 class="font-headline-lg text-headline-lg text-primary mb-1 text-balance">Fixed Deposit (FD)</h1>
+      <p class="font-body-md text-body-md text-on-surface-variant text-pretty">Estimate maturity value and quarterly compounded returns.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-grid-gutter">
+      <!-- Left Column: Inputs -->
+      <div class="md:col-span-4 flex flex-col gap-6">
+        <!-- Deposit Amount Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="fdPrincipal">Deposit Amount</label>
+            <span class="font-label-sm text-label-sm text-secondary tabular-nums" id="fdPrincipalDisplay">₹2,00,000</span>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <span class="absolute left-4 font-headline-md text-headline-md text-on-surface-variant">₹</span>
+            <input class="w-full pl-10 pr-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none" id="fdPrincipal" min="1000" step="5000" type="number" value="200000">
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary" id="fdPrincipalSlider" max="2500000" min="10000" step="10000" type="range" value="200000">
+        </div>
+
+        <!-- Interest Rate & Senior Citizen Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant">
+          <div class="flex justify-between items-center mb-2">
+            <label class="block font-label-bold text-label-bold text-on-surface" for="fdRateInput">Interest Rate (p.a.)</label>
+            <span class="font-label-bold text-label-bold text-secondary tabular-nums" id="fdRateDisplay">7.10%</span>
+          </div>
+          <div class="relative flex items-center mb-4">
+            <input class="w-full pr-8 pl-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none text-right" id="fdRateInput" max="15" min="1" step="0.05" type="number" value="7.10">
+            <span class="absolute right-4 font-body-lg text-body-lg text-on-surface-variant">%</span>
+          </div>
+          <input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-secondary mb-4" id="fdRateSlider" max="12" min="3" step="0.05" type="range" value="7.10">
+          <label class="flex items-center justify-between pt-3 border-t border-surface-variant cursor-pointer">
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Senior Citizen (+0.50% p.a.)</span>
+            <input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary" id="seniorCitizenToggle" type="checkbox">
+          </label>
+        </div>
+
+        <!-- Tenure & Compounding Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border border-surface-variant flex flex-col gap-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="block font-label-bold text-label-bold text-on-surface" for="fdTenureYears">Tenure (Years)</label>
+              <span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums" id="fdTenureDisplay">3 Years</span>
+            </div>
+            <input class="w-full px-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-lg text-body-lg tabular-nums outline-none" id="fdTenureYears" max="20" min="0.5" step="0.5" type="number" value="3">
+          </div>
+          <div>
+            <label class="block font-label-bold text-label-bold text-on-surface mb-2" for="fdCompounding">Compounding Frequency</label>
+            <select class="w-full px-4 py-3 bg-surface rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-on-surface font-body-md text-body-md outline-none" id="fdCompounding">
+              <option selected value="4">Quarterly (Standard Bank FD)</option>
+              <option value="12">Monthly</option>
+              <option value="2">Half-Yearly</option>
+              <option value="1">Yearly</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-4">
+          <button class="flex-1 bg-primary text-on-primary font-label-bold text-label-bold py-3 rounded-lg hover:bg-primary-container transition-colors shadow-sm" id="fdCalculateBtn" type="button">Calculate Maturity</button>
+          <button aria-label="Reset calculator" class="px-5 border border-primary text-primary font-label-bold text-label-bold py-3 rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center" id="fdResetBtn" type="button">
+            <span class="material-symbols-outlined">refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Results -->
+      <div class="md:col-span-8 flex flex-col gap-6">
+        <!-- Main Maturity Card -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border-t-4 border-t-secondary border-x border-b border-surface-variant p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+          <div class="absolute -bottom-10 -right-10 opacity-5 pointer-events-none">
+            <span class="material-symbols-outlined text-[200px]">savings</span>
+          </div>
+          <div class="w-full md:w-1/2 flex flex-col gap-2">
+            <span class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Maturity Value</span>
+            <div class="flex items-baseline gap-1">
+              <span class="font-display-currency-mobile md:font-display-currency text-display-currency-mobile md:text-display-currency text-primary tabular-nums" id="fdMaturityOutput">₹2,47,015</span>
+            </div>
+            <div class="inline-flex items-center gap-1 bg-secondary-container/30 text-secondary px-2 py-1 rounded w-fit mt-1">
+              <span class="material-symbols-outlined text-[16px]">trending_up</span>
+              <span class="font-label-sm text-label-sm tabular-nums" id="fdInterestBadge">+ ₹47,015 Interest</span>
+            </div>
+          </div>
+
+          <div class="w-full md:w-1/2 grid grid-cols-2 gap-4 border-t md:border-t-0 md:border-l border-outline-variant pt-4 md:pt-0 md:pl-6">
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Deposited</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="fdDepositedSummary">₹2,00,000</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Effective Rate</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="fdRateSummary">7.10%</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Tenure</span>
+              <span class="font-label-bold text-label-bold text-on-surface tabular-nums" id="fdTenureSummary">3 Years</span>
+            </div>
+            <div>
+              <span class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Total Interest</span>
+              <span class="font-label-bold text-label-bold text-secondary tabular-nums" id="fdInterestSummary">₹47,015</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula & Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border border-surface-variant p-card-padding flex flex-col">
+            <div class="flex items-center gap-2 mb-4 text-primary">
+              <span class="material-symbols-outlined">functions</span>
+              <h3 class="font-label-bold text-label-bold">How it&#39;s calculated</h3>
+            </div>
+            <div class="bg-surface rounded-lg p-4 font-mono text-sm text-on-surface-variant mb-4 border border-surface-variant text-center">
+              A = P × (1 + r / n)^(n × t)
+            </div>
+            <div class="flex-grow flex flex-col gap-2 font-body-md text-body-md text-on-surface">
+              <div class="flex justify-between border-b border-surface-variant pb-2">
+                <span class="text-on-surface-variant">P (Deposit)</span>
+                <span class="tabular-nums" id="fdFormulaP">₹2,00,000</span>
+              </div>
+              <div class="flex justify-between border-b border-surface-variant pb-2">
+                <span class="text-on-surface-variant">r (Annual Rate)</span>
+                <span class="tabular-nums" id="fdFormulaR">7.10%</span>
+              </div>
+              <div class="flex justify-between border-b border-surface-variant pb-2">
+                <span class="text-on-surface-variant">n (Compounds / yr)</span>
+                <span class="tabular-nums" id="fdFormulaN">4 (Quarterly)</span>
+              </div>
+              <div class="flex justify-between font-label-bold text-label-bold pt-2 text-primary">
+                <span>Maturity Value</span>
+                <span class="tabular-nums" id="fdFormulaResult">₹2,47,015</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] border border-surface-variant p-card-padding flex flex-col justify-between gap-4">
+            <div class="flex items-center gap-2 text-primary">
+              <span class="material-symbols-outlined">pie_chart</span>
+              <h3 class="font-label-bold text-label-bold">Deposit vs Interest</h3>
+            </div>
+            <div class="flex flex-col gap-3 my-auto">
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden flex">
+                <div class="bg-primary h-full transition-all duration-300" id="fdPrincipalBar" style="width: 81%"></div>
+                <div class="bg-secondary h-full transition-all duration-300" id="fdInterestBar" style="width: 19%"></div>
+              </div>
+              <div class="flex justify-between items-center text-label-sm font-label-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+                  <span class="text-on-surface-variant">Deposit (<span class="tabular-nums" id="fdPrincipalPct">81.0%</span>)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-secondary inline-block"></span>
+                  <span class="text-on-surface-variant">Interest (<span class="tabular-nums" id="fdInterestPct">19.0%</span>)</span>
+                </div>
+              </div>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant text-pretty">Bank FDs compound quarterly by default. Interest above ₹40,000/yr may attract TDS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BottomNavBar (Mobile Only) -->
+  <nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant shadow-[0px_-4px_20px_rgba(26,43,60,0.05)]">
+    <div class="flex justify-around items-center h-20 px-2">
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">calculate</span>
+        <span class="font-label-sm text-label-sm">Simple</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">trending_up</span>
+        <span class="font-label-sm text-label-sm">Compound</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/emi-calculator/EMICalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">payments</span>
+        <span class="font-label-sm text-label-sm">EMI</span>
+      </a>
+      <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5 font-bold" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">savings</span>
+        <span class="font-label-sm text-label-sm font-bold">FD</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 rounded-full hover:text-primary transition-colors" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+        <span class="material-symbols-outlined text-[22px] mb-1">account_balance</span>
+        <span class="font-label-sm text-label-sm">Bank</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const fdPrincipalEl = document.getElementById('fdPrincipal');
+    const fdPrincipalSliderEl = document.getElementById('fdPrincipalSlider');
+    const fdRateInputEl = document.getElementById('fdRateInput');
+    const fdRateSliderEl = document.getElementById('fdRateSlider');
+    const seniorToggleEl = document.getElementById('seniorCitizenToggle');
+    const fdTenureEl = document.getElementById('fdTenureYears');
+    const fdCompoundingEl = document.getElementById('fdCompounding');
+
+    function formatINR(val) {
+      return '₹' + Math.round(val).toLocaleString('en-IN');
+    }
+
+    function calculateFD() {
+      const P = Math.max(0, parseFloat(fdPrincipalEl.value) || 0);
+      const baseRate = Math.max(0, parseFloat(fdRateInputEl.value) || 0);
+      const effectiveRate = baseRate + (seniorToggleEl.checked ? 0.5 : 0);
+      const r = effectiveRate / 100;
+      const t = Math.max(0.25, parseFloat(fdTenureEl.value) || 1);
+      const n = parseInt(fdCompoundingEl.value, 10) || 4;
+
+      const maturity = P * Math.pow(1 + r / n, n * t);
+      const interest = Math.max(0, maturity - P);
+      const principalPct = maturity > 0 ? (P / maturity) * 100 : 100;
+      const interestPct = 100 - principalPct;
+
+      const freqLabels = { 4: '4 (Quarterly)', 12: '12 (Monthly)', 2: '2 (Half-Yearly)', 1: '1 (Yearly)' };
+
+      document.getElementById('fdPrincipalDisplay').textContent = formatINR(P);
+      document.getElementById('fdRateDisplay').textContent = effectiveRate.toFixed(2) + '%';
+      document.getElementById('fdTenureDisplay').textContent = t + (t === 1 ? ' Year' : ' Years');
+
+      document.getElementById('fdMaturityOutput').textContent = formatINR(maturity);
+      document.getElementById('fdInterestBadge').textContent = '+ ' + formatINR(interest) + ' Interest';
+      document.getElementById('fdDepositedSummary').textContent = formatINR(P);
+      document.getElementById('fdRateSummary').textContent = effectiveRate.toFixed(2) + '%';
+      document.getElementById('fdTenureSummary').textContent = t + (t === 1 ? ' Year' : ' Years');
+      document.getElementById('fdInterestSummary').textContent = formatINR(interest);
+
+      document.getElementById('fdFormulaP').textContent = formatINR(P);
+      document.getElementById('fdFormulaR').textContent = effectiveRate.toFixed(2) + '%';
+      document.getElementById('fdFormulaN').textContent = freqLabels[n] || n;
+      document.getElementById('fdFormulaResult').textContent = formatINR(maturity);
+
+      document.getElementById('fdPrincipalBar').style.width = principalPct.toFixed(1) + '%';
+      document.getElementById('fdInterestBar').style.width = interestPct.toFixed(1) + '%';
+      document.getElementById('fdPrincipalPct').textContent = principalPct.toFixed(1) + '%';
+      document.getElementById('fdInterestPct').textContent = interestPct.toFixed(1) + '%';
+    }
+
+    fdPrincipalSliderEl.addEventListener('input', () => {
+      fdPrincipalEl.value = fdPrincipalSliderEl.value;
+      calculateFD();
+    });
+    fdPrincipalEl.addEventListener('input', () => {
+      fdPrincipalSliderEl.value = fdPrincipalEl.value;
+      calculateFD();
+    });
+
+    fdRateSliderEl.addEventListener('input', () => {
+      fdRateInputEl.value = fdRateSliderEl.value;
+      calculateFD();
+    });
+    fdRateInputEl.addEventListener('input', () => {
+      fdRateSliderEl.value = fdRateInputEl.value;
+      calculateFD();
+    });
+
+    seniorToggleEl.addEventListener('change', calculateFD);
+    fdTenureEl.addEventListener('input', calculateFD);
+    fdCompoundingEl.addEventListener('change', calculateFD);
+    document.getElementById('fdCalculateBtn').addEventListener('click', calculateFD);
+
+    document.getElementById('fdResetBtn').addEventListener('click', () => {
+      fdPrincipalEl.value = 200000;
+      fdPrincipalSliderEl.value = 200000;
+      fdRateInputEl.value = 7.10;
+      fdRateSliderEl.value = 7.10;
+      seniorToggleEl.checked = false;
+      fdTenureEl.value = 3;
+      fdCompoundingEl.value = '4';
+      calculateFD();
+    });
+
+    calculateFD();
+  </script>
+
+
+</body></html>

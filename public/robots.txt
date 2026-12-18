@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /drive-reports
+
+Sitemap: https://ais-pre-7aid44x3gptdealttwsisx-1042929044234.asia-east1.run.app/sitemap.xml

@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Compound Interest Calculator</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3867268340363618" crossorigin="anonymous"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#38485a",
+                        "primary-fixed-dim": "#b7c8de",
+                        "primary-fixed": "#d2e4fb",
+                        "on-primary-fixed": "#0b1d2d",
+                        "tertiary": "#001727",
+                        "outline-variant": "#c4c6cd",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#44474c",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-container": "#00743a",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#6bfe9c",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#1a2b3c",
+                        "inverse-primary": "#b7c8de",
+                        "secondary-container": "#6bfe9c",
+                        "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed-variant": "#004b73",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#4f6073",
+                        "secondary": "#006d37",
+                        "secondary-fixed-dim": "#4ae183",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-container": "#3398da",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001d31",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#92ccff",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed": "#cce5ff",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#8192a7",
+                        "on-secondary-fixed-variant": "#005228",
+                        "on-secondary-fixed": "#00210c",
+                        "tertiary-container": "#002c47",
+                        "on-background": "#191c1d",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#74777d",
+                        "primary": "#041627"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-gutter": "1.5rem",
+                        "container-max": "1200px",
+                        "margin-desktop": "2.5rem",
+                        "margin-mobile": "1rem",
+                        "card-padding": "2rem",
+                        "stack-gap": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "display-currency-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-currency": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-currency-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-currency": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e1e3e4; border-radius: 20px; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col pt-16 pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm docked full-width">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="FinCalc Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/ALJJyrD976AHcy2fc7qW8orbrEtvnCpCkESKx0Zvcs4Hk_p-vMSJE9HFlNDkP9Q59uUsMh72oQ8M6pEvggxHXeTyTsxtymwNXKWmmDlplDIele24K63tmy0gvJSlJwKzwrmEUggz5Fq1HHCUerw9JvwCqWbAbz4mmxikd7i1Rptx8AtdWN59FankpWHuF7q7nvXCEy8tug4BwefxjycM0XAoYVlwjY6ylA0DlFHqJ3x5WHLpC9n7gg" data-stitch-original-src="605f6737c060cbd0===../../assets/1f117599e955b0b9db6ced6118d5072dc476540883f2d6c255a25e066d92e9b1.jpg">
+<span class="font-headline-md text-headline-md font-bold text-primary">FinCalc</span>
+</div>
+<!-- Desktop Nav (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-2">
+<a class="text-on-surface-variant font-label-bold text-label-bold hover:text-primary flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html"><span class="material-symbols-outlined text-[18px]">calculate</span>Simple</a>
+<a class="text-primary font-bold font-label-bold text-label-bold flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-container" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html"><span class="material-symbols-outlined text-[18px]">trending_up</span>Compound</a>
+<a class="text-on-surface-variant font-label-bold text-label-bold hover:text-primary flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors" href="../../screens/emi-calculator/EMICalculator.html"><span class="material-symbols-outlined text-[18px]">payments</span>EMI</a>
+<a class="text-on-surface-variant font-label-bold text-label-bold hover:text-primary flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors" href="../../screens/fd-calculator/FixedDepositCalculator.html"><span class="material-symbols-outlined text-[18px]">savings</span>FD</a>
+<a class="text-on-surface-variant font-label-bold text-label-bold hover:text-primary flex items-center gap-1.5 px-3 py-2 rounded-md hover:bg-surface-container transition-colors" href="../../screens/bank-interest-calculator/BankInterestCalculator.html"><span class="material-symbols-outlined text-[18px]">account_balance</span>Bank</a>
+</nav>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-grid-gutter">
+<!-- Left Column: Inputs (4 Columns on Desktop) -->
+<div class="lg:col-span-4 flex flex-col gap-stack-gap">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Compound Interest</h1>
+<!-- Input Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding">
+<form class="flex flex-col gap-6">
+<!-- Principal -->
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="principal">Principal Amount</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">₹</span>
+<input class="w-full h-12 pl-10 pr-4 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface" id="principal" name="principal" type="number" value="100000">
+</div>
+</div>
+<!-- Rate -->
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="rate">Rate of Interest (p.a)</label>
+<div class="relative">
+<input class="w-full h-12 pl-4 pr-10 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface" id="rate" name="rate" step="0.1" type="number" value="8.5">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">%</span>
+</div>
+</div>
+<!-- Frequency -->
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant" for="frequency">Compounding Frequency</label>
+<select class="w-full h-12 px-4 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface appearance-none" id="frequency" name="frequency">
+<option value="yearly">Yearly</option>
+<option value="half-yearly">Half-Yearly</option>
+<option value="quarterly">Quarterly</option>
+<option value="monthly">Monthly</option>
+<option value="daily">Daily</option>
+</select>
+</div>
+<!-- Time Period Section -->
+<div class="pt-4 border-t border-surface-variant flex flex-col gap-4">
+<h3 class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Time Period</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Start Date</label>
+<input class="w-full h-10 px-3 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest focus:border-primary text-sm outline-none" type="date" value="2023-10-01">
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">End Date</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 px-3 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest focus:border-primary text-sm outline-none" type="date" value="2028-10-01">
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-DEFAULT">
+<span class="text-sm text-on-surface-variant">Duration</span>
+<span class="font-label-bold text-label-bold text-primary">5 Y, 0 M, 0 D</span>
+</div>
+<div class="flex justify-end gap-2">
+<button class="text-xs font-medium text-primary border border-outline-variant px-3 py-1 rounded hover:bg-surface-container transition-colors" type="button">Today</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-4 pt-4">
+<button class="flex-1 bg-surface-container hover:bg-surface-container-highest text-on-surface-variant h-12 rounded-lg font-label-bold text-label-bold transition-colors" type="button">Reset</button>
+<button class="flex-[2] bg-primary hover:bg-on-primary-fixed-variant text-on-primary h-12 rounded-lg font-label-bold text-label-bold transition-colors shadow-sm" type="button">Calculate</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Right Column: Results & Viz (8 Columns on Desktop) -->
+<div class="lg:col-span-8 flex flex-col gap-stack-gap">
+<!-- Growth Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding border-t-4 border-t-secondary relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">trending_up</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Maturity Value</h2>
+<div class="flex flex-col md:flex-row gap-8 items-start md:items-end">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Total Amount</span>
+<span class="font-display-currency-mobile text-display-currency-mobile md:font-display-currency md:text-display-currency text-primary">₹1,50,365</span>
+</div>
+<div class="hidden md:block w-px h-16 bg-surface-variant"></div>
+<div class="grid grid-cols-2 md:grid-cols-1 gap-6 w-full md:w-auto">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Total Interest Earned</span>
+<span class="font-headline-md text-headline-md text-secondary">₹50,365</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1">Principal Amount</span>
+<span class="font-body-lg text-body-lg text-on-surface">₹1,00,000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Explanation / Breakdown -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(26,43,60,0.05)] p-card-padding">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<h3 class="font-label-bold text-label-bold text-primary">How is this calculated?</h3>
+</div>
+<div class="bg-surface p-6 rounded-lg font-mono text-sm overflow-x-auto text-on-surface-variant mb-6">
+<p class="mb-2"><span class="text-on-surface font-semibold">CI = P(1 + r/n)^(nt) - P</span></p>
+<ul class="space-y-1">
+<li><span class="font-semibold">P (Principal):</span> ₹1,00,000</li>
+<li><span class="font-semibold">r (Rate):</span> 8.5% (0.085)</li>
+<li><span class="font-semibold">n (Compounding):</span> 1 (Yearly)</li>
+<li><span class="font-semibold">t (Time):</span> 5 Years</li>
+</ul>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<p>Amount = 100000 × (1 + 0.085/1)^(1 × 5)</p>
+<p>Amount = ₹1,50,365</p>
+<p class="text-secondary mt-1">Interest = 150365 - 100000 = ₹50,365</p>
+</div>
+</div>
+<button class="flex items-center gap-2 text-primary font-label-bold text-label-bold hover:text-on-primary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-lg">download</span> Download PDF Report
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant shadow-[0px_-4px_20px_rgba(26,43,60,0.05)] pb-safe">
+<div class="flex justify-around items-center h-20 px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 transition-all duration-200 ease-in-out hover:text-primary" href="../../screens/8bc2a78175144d858f45a1f672e423e6/index.html">
+<span class="material-symbols-outlined text-[22px] mb-1">calculate</span>
+<span class="font-label-sm text-label-sm">Simple</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1.5 transition-all duration-200 ease-in-out" href="../../screens/ad1e5fc17a834bb097ef1d44237e8734/index.html">
+<span class="material-symbols-outlined text-[22px] mb-1" style="font-variation-settings: &#39;FILL&#39; 1;">trending_up</span>
+<span class="font-label-sm text-label-sm font-bold">Compound</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 transition-all duration-200 ease-in-out hover:text-primary" href="../../screens/emi-calculator/EMICalculator.html">
+<span class="material-symbols-outlined text-[22px] mb-1">payments</span>
+<span class="font-label-sm text-label-sm">EMI</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 transition-all duration-200 ease-in-out hover:text-primary" href="../../screens/fd-calculator/FixedDepositCalculator.html">
+<span class="material-symbols-outlined text-[22px] mb-1">savings</span>
+<span class="font-label-sm text-label-sm">FD</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 transition-all duration-200 ease-in-out hover:text-primary" href="../../screens/bank-interest-calculator/BankInterestCalculator.html">
+<span class="material-symbols-outlined text-[22px] mb-1">account_balance</span>
+<span class="font-label-sm text-label-sm">Bank</span>
+</a>
+</div>
+</nav>
+</body></html>

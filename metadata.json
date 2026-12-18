@@ -1,0 +1,6 @@
+{
+  "name": "FinCalc",
+  "description": "Financial calculation suite for Simple Interest, Compound Interest, Loan EMI, Fixed Deposit, and Bank Savings & RD returns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
